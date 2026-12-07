@@ -84,7 +84,7 @@ nav.menu a{padding:12px 0;text-decoration:none;font-weight:600;border-bottom:1px
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
 @media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}}
 .card{display:flex;flex-direction:column}
-.ph{position:relative;aspect-ratio:4/5;background:#fafaf8;border:1px solid #f0ece4;overflow:hidden;cursor:pointer;padding:0;display:block;width:100%}
+.ph{position:relative;aspect-ratio:3/4;background:#fafaf8;border:1px solid #f0ece4;overflow:hidden;cursor:pointer;padding:0;display:block;width:100%}
 .ph img,.ph svg{width:100%;height:100%;object-fit:cover;display:block}
 .tag{position:absolute;top:8px;left:8px;background:#fff;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:4px 7px;border:1px solid var(--line)}
 .card h3{font:600 14.5px/1.3 Manrope,sans-serif;margin:10px 0 2px}
@@ -112,7 +112,7 @@ nav.menu a{padding:12px 0;text-decoration:none;font-weight:600;border-bottom:1px
   <div class="head"><h2>Colección verano</h2><span style="font-size:13px;font-weight:700;color:var(--red)">Hasta 32% OFF + 10% extra llevando 2</span></div>
   <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
-  <p class="note">Fotos ilustrativas hasta cargar las fotos reales. Stock de ejemplo, a actualizar.</p>
+  
  </div>
 </section>
 
@@ -227,8 +227,8 @@ footer a{font-weight:700}
 .sh-in{padding:16px 18px 22px}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#fafaf8}
 .gal::-webkit-scrollbar{display:none}
-.gal>button{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1/1;border:0;padding:0;background:none;position:relative}
-.gal img,.gal svg{width:100%;height:100%;object-fit:contain;display:block;animation:fadein .4s ease}@keyframes fadein{from{opacity:0}}
+.gal>button{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;border:0;padding:0;background:none;position:relative}
+.gal img,.gal svg{width:100%;height:100%;object-fit:cover;display:block;animation:fadein .4s ease}@keyframes fadein{from{opacity:0}}
 .gal .lbl{position:absolute;bottom:10px;left:10px;background:#fff;font-size:11px;font-weight:700;padding:4px 8px}
 .gdots{display:flex;justify-content:center;gap:6px;padding:10px 0 0}
 .gdots i{width:7px;height:7px;border-radius:50%;background:#d6d0c4}.gdots i.on{background:var(--navy)}
@@ -293,7 +293,7 @@ table.g th:first-child,table.g td:first-child{text-align:left}
  <div class="sh-in">
   <div class="price" id="pPrice" style="font-size:24px;font-weight:800"></div>
   <div class="offer" id="pOffer"></div>
-  <div class="lab">Color <span id="pColor"></span></div><div class="sw" id="pSw"></div>
+  <div class="lab">Color: <span id="pColor" style="color:var(--ink);font-weight:700;margin-right:auto"></span><span>Otros colores ↓</span></div><div class="sw" id="pSw"></div>
   <div class="lab">Talle <button class="link" id="guideBtn">Guía de medidas</button></div>
   <div class="sizes" id="pSz"></div>
   <div id="guide" hidden>
@@ -318,20 +318,30 @@ table.g th:first-child,table.g td:first-child{text-align:left}
 /* ===== CONFIGURACIÓN — editar acá ===== */
 const IG='https://www.instagram.com/oldstyle.uy/';
 const HERO_IMG=''; // pegar foto principal (data:image/jpeg;base64,...) cuando esté
-const SIZES=['S','M','L','XL','XXL'];
-const GUIDE={S:[50,70,20],M:[53,72,21],L:[56,74,22],XL:[59,76,23],XXL:[62,78,24]};
-const COLORS={blanco:['Blanco','#f6f6f3'],marino:['Azul marino','#1c2a44'],negro:['Negro','#1d1d1f'],beige:['Beige','#d9c7a7'],celeste:['Celeste','#aac5de'],gris:['Gris melange','#a3a7ab'],verde:['Verde inglés','#2e4a3a'],bordo:['Bordó','#6b2333']};
-const CATS=[['todo','Todo'],['rl','Remeras Ralph Lauren'],['th','Remeras Tommy Hilfiger'],['ch','Chombas']];
-/* fotos: {colorKey:['foto fondo blanco','foto puesta', ...]} — vacío = ilustración */
+const SIZES=['M','L','XL'];
+const GUIDE={M:[53,72,21],L:[56,74,22],XL:[59,76,23]};
+const CATS=[['todo','Todo'],['rl','Remeras Ralph Lauren'],['ch','Chombas'],['th','Remeras Tommy Hilfiger']];
+/* Un producto por modelo/color. fotos: [foto principal, foto puesta...] (vacío = ilustración). stock por talle */
+const T={price:1900,was:2800,type:'tee'},C={price:2100,was:3100,type:'polo'};
 const PRODUCTS=[
- {id:'rl-tee',cat:'rl',name:'Remera básica Ralph Lauren',price:1900,was:2800,type:'tee',colors:['blanco','marino','negro','beige','celeste'],fotos:{}},
- {id:'th-tee',cat:'th',name:'Remera básica Tommy Hilfiger',price:1900,was:2800,type:'tee',colors:['blanco','marino','negro','gris'],fotos:{}},
- {id:'rl-polo',cat:'ch',name:'Chomba con cuello Ralph Lauren',price:2100,was:3100,type:'polo',colors:['marino','blanco','verde','bordo','celeste'],fotos:{}},
- {id:'th-polo',cat:'ch',name:'Chomba con cuello Tommy Hilfiger',price:2100,was:3100,type:'polo',colors:['blanco','marino','beige','negro'],fotos:{}}
+ {id:'rl-marino-roja',cat:'rl',name:'Remera Ralph Lauren',detail:'Azul marino · polista roja',hex:'#1c2a44',fotos:['img/rl-marino-roja.jpg','img/rl-marino-roja-puesta.jpg'],stock:{M:1,XL:3},...T},
+ {id:'rl-blanca-color',cat:'rl',name:'Remera Ralph Lauren',detail:'Blanca · polista color',hex:'#f6f6f3',fotos:['img/rl-blanca-color.jpg','img/rl-blanca-color-puesta.jpg'],stock:{M:2,L:3,XL:3},...T},
+ {id:'rl-marino-color',cat:'rl',name:'Remera Ralph Lauren',detail:'Azul marino · polista color',hex:'#191d2a',fotos:['img/rl-marino-color.jpg'],stock:{M:1,L:1,XL:2},...T},
+ {id:'rl-blanca-celeste',cat:'rl',name:'Remera Ralph Lauren',detail:'Blanca · polista celeste',hex:'#f3f1ea',fotos:['img/rl-blanca-celeste.jpg'],stock:{L:2},...T},
+ {id:'rl-marron-roja',cat:'rl',name:'Remera Ralph Lauren',detail:'Marrón · polista roja',hex:'#4a3225',fotos:[],stock:{XL:2},...T},
+ {id:'ch-azul',cat:'ch',name:'Chomba Ralph Lauren',detail:'Azul marino',hex:'#1c2a4e',fotos:['img/ch-azul-puesta.jpg'],stock:{M:4,L:3,XL:3},...C},
+ {id:'ch-blanca',cat:'ch',name:'Chomba Ralph Lauren',detail:'Blanca',hex:'#f6f6f3',fotos:['img/ch-blanca-puesta.jpg'],stock:{M:4,L:3,XL:4},...C},
+ {id:'ch-beige',cat:'ch',name:'Chomba Ralph Lauren',detail:'Beige',hex:'#ece4c8',fotos:['img/ch-beige.jpg'],stock:{M:4,L:4,XL:2},...C},
+ {id:'ch-arena',cat:'ch',name:'Chomba Ralph Lauren',detail:'Beige arena',hex:'#c4a57a',fotos:['img/ch-arena.jpg'],stock:{M:1,L:3},...C},
+ {id:'ch-chocolate',cat:'ch',name:'Chomba Ralph Lauren',detail:'Chocolate',hex:'#3d2a20',fotos:['img/ch-chocolate.jpg'],stock:{L:1,XL:1},...C},
+ {id:'ch-verde',cat:'ch',name:'Chomba Ralph Lauren',detail:'Verde',hex:'#3b4a2a',fotos:['img/ch-verde.jpg'],stock:{XL:1},...C},
+ {id:'th-1985',cat:'th',name:'Remera Tommy Hilfiger',detail:'Crudo · bordado 1985',hex:'#ece6d8',fotos:['img/th-1985.jpg'],stock:{L:1},...T},
+ {id:'th-blanca',cat:'th',name:'Remera Tommy Hilfiger',detail:'Blanca',hex:'#f6f6f3',fotos:[],stock:{XL:1},...T},
+ {id:'th-marron',cat:'th',name:'Remera Tommy Hilfiger',detail:'Marrón',hex:'#5a3f2c',fotos:[],stock:{XL:1},...T}
 ];
-/* stock de ejemplo: unidades por producto-color-talle (0 = agotado) */
-const STOCK={};
-PRODUCTS.forEach((p,pi)=>p.colors.forEach((c,ci)=>SIZES.forEach((s,si)=>{STOCK[p.id+'|'+c+'|'+s]=(pi*7+ci*3+si*5)%9===0?0:((pi+ci+si)%5)+1})));
+const COLORS={},STOCK={};
+PRODUCTS.forEach(p=>{p.colors=[p.id];COLORS[p.id]=[p.detail,p.hex];p.fotos={[p.id]:p.fotos};SIZES.forEach(z=>STOCK[p.id+'|'+p.id+'|'+z]=p.stock[z]||0)});
+const left=p=>SIZES.reduce((a,z)=>a+(p.stock[z]||0),0);
 const REVIEWS=[]; // ej: {name:'Nombre',city:'Montevideo',text:'Texto real del cliente'}
 const TRUST=['Fotografías reales de nuestros productos','Atención personalizada','Despachos rápidos','Envíos a todo el país','Promociones exclusivas'];
 const FAQ=[
@@ -347,7 +357,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const P=id=>PRODUCTS.find(p=>p.id===id);
-const ck=c=>c==='blanco'||c==='beige'||c==='celeste';
+const ck=c=>/^#[ef]/i.test(COLORS[c][1]);
 function garment(type,color,big){
  const hex=COLORS[color][1],dk='rgba(0,0,0,.13)',uid=Math.random().toString(36).slice(2,7);
  const body='M62 34 L84 25 Q100 38 116 25 L138 34 L170 60 L154 84 L140 74 L140 182 L60 182 L60 74 L46 84 L30 60 Z';
@@ -384,8 +394,8 @@ function renderTabs(){$('#tabs').innerHTML=CATS.map(([k,l])=>`<button class="tab
 function renderGrid(anim){
  $('#grid').innerHTML=PRODUCTS.filter(p=>cat==='todo'||p.cat===cat).map((p,ix)=>{const c=cardColor[p.id]||p.colors[0];
   return `<article class="card${anim?'':' vis'}" style="transition-delay:${anim?ix*90:0}ms"><button class="ph" data-open="${p.id}" aria-label="Ver ${esc(p.name)}">${thumb(p,c)}<span class="tag">${p.type==='polo'?'CHOMBA':'REMERA'}</span>${p.was?`<span class="off">-${Math.round((1-p.price/p.was)*100)}%</span>`:''}</button>
-  <h3>${esc(p.name)}</h3><div class="pp">${p.was?`<span class="was">${money(p.was)}</span>`:''}<span class="price">${money(p.price)}</span></div><div class="sub">2 x ${money(p.price*2*.9)}</div>
-  <div class="dots">${p.colors.map(k=>`<button class="dot" style="background:${COLORS[k][1]}" data-cc="${p.id}|${k}" aria-label="${COLORS[k][0]}" aria-pressed="${k===c}"></button>`).join('')}</div>
+  <h3>${esc(p.name)}</h3><div style="font-size:12.5px;color:var(--mute);margin-bottom:4px">${esc(p.detail)}</div><div class="pp">${p.was?`<span class="was">${money(p.was)}</span>`:''}<span class="price">${money(p.price)}</span></div><div class="sub">2 x ${money(p.price*2*.9)}</div>
+  <div class="lft" style="font-size:12px;font-weight:700;margin:6px 0 10px;color:${left(p)<=2?'var(--red)':'var(--ok)'}">${left(p)<=2?`¡Últimas ${left(p)}!`:'✓ Disponible'} · ${SIZES.filter(z=>p.stock[z]).join(' · ')}</div>
   <button class="btn" data-open="${p.id}">ELEGIR TALLE</button></article>`}).join('');
  if(anim)document.querySelectorAll('#grid .card').forEach(c=>io.observe(c));
 }
@@ -399,13 +409,13 @@ $('#grid').addEventListener('click',e=>{
 let cur=null;
 function openProd(id){const p=P(id);cur={p,c:cardColor[id]||p.colors[0],s:null};$('#guide').hidden=true;drawProd();show('#prod');$('#gal').scrollLeft=0}
 function drawProd(){
- const{p,c,s}=cur;$('#pName').textContent=p.name;$('#pPrice').innerHTML=(p.was?`<span class="was" style="font-size:17px">${money(p.was)}</span>`:'')+`<span style="color:var(--red)">${money(p.price)}</span>`+(p.was?` <span class="off" style="position:static;font-size:13px;vertical-align:middle">-${Math.round((1-p.price/p.was)*100)}%</span>`:'');$('#pColor').textContent=COLORS[c][0];
+ const{p,c,s}=cur;$('#pName').textContent=p.name+' · '+p.detail;$('#pPrice').innerHTML=(p.was?`<span class="was" style="font-size:17px">${money(p.was)}</span>`:'')+`<span style="color:var(--red)">${money(p.price)}</span>`+(p.was?` <span class="off" style="position:static;font-size:13px;vertical-align:middle">-${Math.round((1-p.price/p.was)*100)}%</span>`:'');$('#pColor').textContent=COLORS[c][0];
  {const w=p.was||p.price,one=p.price,two=Math.round(p.price*2*.9);
   $('#pOffer').innerHTML=`<div class="of"><span class="u">1</span><b>Llevá 1</b><span class="pr">${money(one)}</span><small>Ahorrás ${money(w-one)}</small></div><div class="of best"><span class="u">2</span><b>Llevá 2 · 10% extra</b><span class="pr">${money(two)}</span><small>Ahorrás ${money(w*2-two)} · combinable con cualquier prenda</small></div>`;}
  const imgs=pics(p,c);
- $('#gal').innerHTML=imgs.map((h,i)=>`<button data-zoom="${i}" aria-label="Ampliar imagen">${h}<span class="lbl">${p.fotos[c]?.length?'Tocá para ampliar':(i?'Puesta':'Tocá para ampliar')}</span></button>`).join('');
+ $('#gal').innerHTML=imgs.map((h,i)=>`<button data-zoom="${i}" aria-label="Ampliar imagen">${h}<span class="lbl">${imgs.length>1?(i?'Puesta · tocá para ampliar':'Deslizá para verla puesta →'):'Tocá para ampliar'}</span></button>`).join('');
  $('#gdots').innerHTML=imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
- $('#pSw').innerHTML=p.colors.map(k=>`<button class="dot" style="background:${COLORS[k][1]}" data-pc="${k}" aria-label="${COLORS[k][0]}" aria-pressed="${k===c}"></button>`).join('');
+ $('#pSw').innerHTML=PRODUCTS.filter(q=>q.cat===p.cat).map(q=>`<button class="dot" style="background:${q.hex}" data-pid="${q.id}" aria-label="${esc(q.detail)}" title="${esc(q.detail)}" aria-pressed="${q.id===p.id}"></button>`).join('');
  $('#pSz').innerHTML=SIZES.map(z=>{const st=STOCK[p.id+'|'+c+'|'+z];return `<button class="sz" data-sz="${z}" aria-pressed="${z===s}" ${st?'':'disabled'} aria-label="Talle ${z}${st?'':' agotado'}">${z}</button>`}).join('');
  const st=s?STOCK[p.id+'|'+c+'|'+s]:null;
  $('#pStock').innerHTML=!s?'<span style="color:var(--mute)">Elegí tu talle</span>':st<=2?`<span style="color:var(--red)">¡Últimas ${st} unidad${st>1?'es':''}!</span>`:`<span style="color:var(--ok)">✓ En stock</span>`;
@@ -414,7 +424,7 @@ $('#gal').addEventListener('scroll',()=>{const g=$('#gal'),i=Math.round(g.scroll
 $('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;$('#lbImg').innerHTML=pics(cur.p,cur.c)[+b.dataset.zoom];$('#lb').classList.remove('z');$('#lb').classList.add('on')});
 $('#lbImg').addEventListener('click',()=>$('#lb').classList.toggle('z'));
 $('#lbX').addEventListener('click',()=>$('#lb').classList.remove('on'));
-$('#pSw').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;cur.c=b.dataset.pc;if(cur.s&&!STOCK[cur.p.id+'|'+cur.c+'|'+cur.s])cur.s=null;drawProd();$('#gal').scrollLeft=0});
+$('#pSw').addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(!b)return;const q=P(b.dataset.pid);cur={p:q,c:q.id,s:null};drawProd();$('#gal').scrollLeft=0});
 $('#pSz').addEventListener('click',e=>{const b=e.target.closest('[data-sz]');if(!b||b.disabled)return;cur.s=b.dataset.sz;drawProd()});
 $('#guideBtn').addEventListener('click',()=>{$('#guide').hidden=!$('#guide').hidden});
 $('#addBtn').addEventListener('click',()=>{
