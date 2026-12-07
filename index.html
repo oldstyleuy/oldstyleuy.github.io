@@ -335,9 +335,8 @@ const PRODUCTS=[
  {id:'ch-arena',cat:'ch',name:'Chomba Ralph Lauren',detail:'Beige arena',hex:'#c4a57a',fotos:['img/ch-arena.jpg'],stock:{M:1,L:3},...C},
  {id:'ch-chocolate',cat:'ch',name:'Chomba Ralph Lauren',detail:'Chocolate',hex:'#3d2a20',fotos:['img/ch-chocolate.jpg'],stock:{L:1,XL:1},...C},
  {id:'ch-verde',cat:'ch',name:'Chomba Ralph Lauren',detail:'Verde',hex:'#3b4a2a',fotos:['img/ch-verde.jpg'],stock:{XL:1},...C},
- {id:'th-1985',cat:'th',name:'Remera Tommy Hilfiger',detail:'Crudo · bordado 1985',hex:'#ece6d8',fotos:['img/th-1985.jpg'],stock:{L:1},...T},
- {id:'th-blanca',cat:'th',name:'Remera Tommy Hilfiger',detail:'Blanca',hex:'#f6f6f3',fotos:[],stock:{XL:1},...T},
- {id:'th-marron',cat:'th',name:'Remera Tommy Hilfiger',detail:'Marrón',hex:'#5a3f2c',fotos:[],stock:{XL:1},...T}
+ {id:'th-1985',cat:'th',name:'Remera Tommy Hilfiger',detail:'Crudo · bordado 1985',hex:'#ece6d8',fotos:['img/th-1985.jpg'],stock:{L:1,XL:1},...T},
+ {id:'th-1985-marron',cat:'th',name:'Remera Tommy Hilfiger',detail:'Marrón · bordado 1985',hex:'#5a3f2c',fotos:['img/th-1985-marron.jpg'],stock:{XL:1},...T}
 ];
 const COLORS={},STOCK={};
 PRODUCTS.forEach(p=>{p.colors=[p.id];COLORS[p.id]=[p.detail,p.hex];p.fotos={[p.id]:p.fotos};SIZES.forEach(z=>STOCK[p.id+'|'+p.id+'|'+z]=p.stock[z]||0)});
